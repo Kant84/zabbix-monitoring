@@ -9,12 +9,16 @@ snmp_exporter: трафик интерфейсов, CPU, состояние ли
 **1. Включить SNMP:** `IP → SNMP` → вкладка Configuration → галочка **Enabled** →
 **Apply/OK**. (Trap-настройки не нужны — мы опрашиваем, а не принимаем ловушки.)
 
+![SNMP Enabled](images/snmp-enabled.png)
+
 **2. Community (доступ ТОЛЬКО для сервера мониторинга):** вкладка **Communities** → **+**:
 - Name: `monro`
 - Addresses: `192.168.88.36` (сервер monitor; без маски = /32 — норма)
 - Security: none, **Read Access** ✓, Write Access — пусто
 - Comment: `Мониторинг (сервер 192.168.88.36)`
 - Запись **Enabled** ✓ → OK
+
+![SNMP Community monro](images/snmp-community.png)
 
 Снаружи сеть SNMP не видит: роутер отвечает только на `192.168.88.36`.
 
@@ -24,6 +28,9 @@ snmp_exporter: трафик интерфейсов, CPU, состояние ли
 - **Перетащить правило вверх списка** — выше `drop all not coming from LAN`
   (иначе пакеты умрут раньше разрешения). Проверка: Statistics правила — счётчик
   растёт при опросе.
+
+![Firewall rule](images/snmp-firewall-rule.png)
+![Rule statistics — пакеты от мониторинга доходят](images/snmp-firewall-stats.png)
 
 **4. Проверка с сервера мониторинга:**
 ```bash
