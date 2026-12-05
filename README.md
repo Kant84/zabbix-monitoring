@@ -260,6 +260,10 @@ sudo apt install -y iptables-persistent     # сохранить правила
 **Проверка:** `nc -z -w3 <IP клуба> 9100` → OPEN; в Zabbix хост → Available;
 в Grafana «All Servers» появляется плашка клуба.
 
+### Мониторинг MikroTik по SNMP
+
+Полный гайд: **docs/SNMP-MIKROTIK.md** (настройка Winbox + сервер + все грабли форматов snmp_exporter).
+
 ### Здоровье железа и служб (v4.2.5, install-addon.sh)
 
 Самоопределение — не нужно знать имена служб или дисков:
