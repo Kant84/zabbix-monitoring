@@ -14,14 +14,14 @@ Alertmanager + Grafana + webhook-оповещения в MAX**. Обнаруже
 
 ```
                     ┌────────────────────── СЕРВЕР МОНИТОРИНГА ──────────────────────┐
-                    │  monitor (192.168.88.36):                                       │
-                    │                                                               │
- жильцы офиса  ───► │  scanner-office.timer ──► file-sd/office/lan.json ──┐         │
- (ping+порт 9100)   │  scanner-branches.timer ─► file-sd/branches/*.json ──┼──► Prometheus ──► Alertmanager ──► MAX webhook ──► MAX
-                    │                                                       │     (job node, blikvm-42/44)      (alerts.yml)
- Linux-хосты       │  zabbix-agent2 (10051) ──► Zabbix Server ──► MySQL    │            │
- (офис+филиалы)     │  Grafana :3000 ◄── provisioning (datasources, dashboards)         │
-                    │  node_exporter (:9100) на каждом Linux-хосте ◄───────────────────┘
+                    │  monitor (192.168.88.36):                                      │
+                    │                                                                │
+ жильцы офиса  ───► │  scanner-office.timer ──► file-sd/office/lan.json ──┐          │
+ (ping+порт 9100)   │  scanner-branches.timer ─► file-sd/branches/*.json ─┼──► Prometheus ──► Alertmanager ──► MAX webhook ──► MAX
+                    │                                                     │     (job node, blikvm-42/44)      (alerts.yml)
+ Linux-хосты        │  zabbix-agent2 (10051) ──► Zabbix Server ──► MySQL  │          │
+ (офис+филиалы)     │  Grafana :3000 ◄── provisioning (datasources, dashboards)      │
+                    │node_exporter (:9100) на каждом Linux-хосте ◄───────────────────┘
                     └───────────────────────────────────────────────────────────────
  BliKVM .42/.44 ────► /api/v1/prometheus/metrics (Bearer API-токен) ──► job blikvm-42/44
 ```
@@ -34,12 +34,12 @@ Alertmanager + Grafana + webhook-оповещения в MAX**. Обнаруже
 
 ## 2. Требования
 
-| | |
-|---|---|
+|        |                                                                          |
+|---     |---                                                                       |
 | Сервер | Ubuntu 22.04/24.04, 4+ ГБ RAM, 20+ ГБ диск, статический IP в офисном LAN |
-| Сеть | Сервер ДОЛЖЕН быть внутри мониторимого LAN (агенты/SNMP ходят локально) |
-| Доступ | root (sudo) на сервере; SSH с sudo на хосты-агенты (для push-режима) |
-| MAX | бот и chat_id (получение — ниже) |
+| Сеть   | Сервер ДОЛЖЕН быть внутри мониторимого LAN (агенты/SNMP ходят локально)  |
+| Доступ | root (sudo) на сервере; SSH с sudo на хосты-агенты (для push-режима)     |
+| MAX    | бот и chat_id (получение — ниже)                                         |
 
 ---
 
