@@ -157,3 +157,30 @@ groups:
       # это образ системы, он штатно заполнен на 100% (storage_available = 0 — норма).
       # Пользовательские данные живут на /data (проверено: 26 ГБ свободно) и
       # отдельной метрикой не сдаются.
+
+  - name: docker-containers
+    rules:
+      - alert: CadvisorDown
+        expr: up{job="cadvisor"} == 0
+        for: 2m
+        labels:
+          severity: high
+        annotations:
+          summary: "cadvisor на monitor (.36) недоступен"
+          description: "Не собираются метрики контейнеров. Проверь: sudo docker ps | grep cadvisor"
+      - alert: ContainerDown
+        expr: node_docker_container_up == 0
+        for: 2m
+        labels:
+          severity: high
+        annotations:
+          summary: "Контейнер {{ `$labels.name }} не работает"
+          description: "Контейнер остановлен или удалён. Проверь: sudo docker ps -a | grep {{ `$labels.name }}"
+      - alert: ContainerUnhealthy
+        expr: node_docker_container_up == 1 and node_docker_container_healthy == 0
+        for: 5m
+        labels:
+          severity: high
+        annotations:
+          summary: "Контейнер {{ `$labels.name }} unhealthy"
+          description: "Работает, но healthcheck красный >5 минут. Проверь: sudo docker logs {{ `$labels.name }} --tail 50"

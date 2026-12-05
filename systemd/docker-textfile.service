@@ -1,0 +1,6 @@
+[Unit]
+Description=Docker containers metrics for node_exporter textfile
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/docker-textfile.sh

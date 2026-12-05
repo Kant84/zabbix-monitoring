@@ -75,3 +75,8 @@ scrape_configs:
         regex: '.*/office/.*'
         target_label: location_type
         replacement: 'office'
+
+  - job_name: 'cadvisor'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['127.0.0.1:8085']
