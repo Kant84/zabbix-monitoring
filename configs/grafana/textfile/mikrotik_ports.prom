@@ -1,0 +1,18 @@
+# HELP mikrotik_port_device Карта ifIndex -> устройство (MK1 192.168.88.1)
+# TYPE mikrotik_port_device gauge
+# Кладётся на monitor: /var/lib/prometheus/node-exporter/mikrotik_ports.prom
+# ВАЖНО: label instance ПЕРЕЗАПИСЫВАЕТСЯ Prometheus при скрейпе (будет адрес node-exporter),
+# поэтому join в запросах делать ТОЛЬКО по ifIndex: on(ifIndex) group_left(device)
+mikrotik_port_device{ifIndex="2",device="WAN МТС"} 1
+mikrotik_port_device{ifIndex="3",device="MK2 ROUTER2"} 1
+mikrotik_port_device{ifIndex="4",device="Свитч HP .14"} 1
+mikrotik_port_device{ifIndex="5",device="QNAP NAS .54"} 1
+mikrotik_port_device{ifIndex="6",device="ПК .35"} 1
+mikrotik_port_device{ifIndex="7",device="monitor .36"} 1
+mikrotik_port_device{ifIndex="8",device="ZYXEL (.27/.37/.20)"} 1
+mikrotik_port_device{ifIndex="9",device="HP iLO .69"} 1
+mikrotik_port_device{ifIndex="10",device="license .70"} 1
+mikrotik_port_device{ifIndex="11",device="GitLab .150"} 1
+mikrotik_port_device{ifIndex="12",device="bridge1"} 1
+mikrotik_port_device{ifIndex="25",device="l2tp miniMikrot .73"} 1
+mikrotik_port_device{ifIndex="30",device="WG yura-office"} 1
